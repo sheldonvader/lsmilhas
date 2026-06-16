@@ -1,0 +1,4 @@
+project_id = "cxccjyqpdjnuoxdwlsec"
+
+[functions.fetch-smiles-quote]
+verify_jwt = true

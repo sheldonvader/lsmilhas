@@ -1,0 +1,1 @@
+ALTER TABLE public.international_miles ADD COLUMN IF NOT EXISTS seller_id uuid;

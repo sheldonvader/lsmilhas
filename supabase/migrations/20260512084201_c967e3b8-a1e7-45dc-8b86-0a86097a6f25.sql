@@ -1,0 +1,1 @@
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS latam_bonus_percent integer NOT NULL DEFAULT 35;

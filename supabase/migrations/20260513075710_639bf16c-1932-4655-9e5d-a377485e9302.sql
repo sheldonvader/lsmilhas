@@ -1,0 +1,1 @@
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS latam_active boolean NOT NULL DEFAULT true;

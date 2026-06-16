@@ -1,0 +1,2 @@
+ALTER TABLE public.international_miles DROP CONSTRAINT IF EXISTS international_miles_airline_check;
+ALTER TABLE public.international_miles ADD CONSTRAINT international_miles_airline_check CHECK (airline = ANY (ARRAY['tap'::text, 'iberia'::text, 'advantage'::text, 'copaairlines'::text, 'flyingblue'::text, 'qatar'::text]));

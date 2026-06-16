@@ -1,0 +1,1 @@
+ALTER TABLE public.transactions DROP CONSTRAINT IF EXISTS check_valid_account;

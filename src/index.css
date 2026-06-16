@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark Minimalista Profissional - estilo financeiro/trading
+       bg #020617, cards #0b1220, borders #1f2937
+       text #e5e7eb / #9ca3af
+       success #22c55e, danger #ef4444, primary #3b82f6 */
+    --background: 222 47% 5%;        /* #020617 */
+    --foreground: 220 14% 90%;       /* #e5e7eb */
+
+    --card: 222 39% 9%;              /* #0b1220 */
+    --card-foreground: 220 14% 90%;
+
+    --popover: 222 39% 9%;
+    --popover-foreground: 220 14% 90%;
+
+    --primary: 217 91% 60%;          /* #3b82f6 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 26% 14%;        /* #1f2937 */
+    --secondary-foreground: 220 14% 90%;
+
+    --muted: 222 39% 11%;
+    --muted-foreground: 220 9% 65%;  /* #9ca3af */
+
+    --accent: 220 26% 14%;
+    --accent-foreground: 220 14% 90%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 26% 14%;           /* #1f2937 */
+    --input: 220 26% 14%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+
+    --success: 142 71% 45%;          /* #22c55e */
+    --success-foreground: 0 0% 100%;
+    --danger: 0 84% 60%;             /* #ef4444 */
+    --danger-foreground: 0 0% 100%;
+    --neutral: 220 9% 65%;
+
+    /* Operational table styling - neutral dark, no strong colors */
+    --table-header: 222 39% 9%;      /* #0b1220 */
+    --table-header-foreground: 220 9% 65%;  /* #9ca3af */
+    --table-row-even: 222 39% 9%;
+    --table-row-odd: 222 39% 9%;
+    --table-row-hover: 220 26% 12%;  /* #111827 */
+    --table-border: 220 26% 14%;
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 220 14% 90%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 26% 12%;
+    --sidebar-accent-foreground: 220 14% 90%;
+    --sidebar-border: 220 26% 14%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 215 28% 8%;
+    --foreground: 210 40% 90%;
+
+    --card: 215 28% 10%;
+    --card-foreground: 210 40% 90%;
+
+    --popover: 215 28% 10%;
+    --popover-foreground: 210 40% 90%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 215 28% 8%;
+
+    --secondary: 215 28% 18%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 215 28% 15%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 215 28% 18%;
+    --accent-foreground: 210 40% 90%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 90%;
+
+    --border: 215 28% 18%;
+    --input: 215 28% 18%;
+    --ring: 217 91% 60%;
+
+    /* Custom colors for financial data */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 98%;
+    --danger: 0 84% 60%;
+    --danger-foreground: 0 0% 98%;
+    --neutral: 215 15% 65%;
+    
+    /* Table styling for dark mode */
+    --table-header: 215 28% 18%;
+    --table-header-foreground: 210 40% 90%;
+    --table-row-even: 215 28% 10%;
+    --table-row-odd: 215 28% 10%;
+    --table-row-hover: 215 28% 14%;
+    --table-border: 215 28% 18%;
+
+    --sidebar-background: 215 28% 10%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 215 28% 8%;
+    --sidebar-accent: 215 28% 18%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 215 28% 18%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+  }
+}
+
+@layer components {
+  /* Operational table styling - compact, scannable, productive */
+  .table-professional {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .table-professional th {
+    @apply bg-[hsl(var(--table-header))] px-4 py-3 text-left text-xs font-semibold text-[hsl(var(--table-header-foreground))] uppercase tracking-wider border-b border-[hsl(var(--table-border))];
+  }
+
+  /* Remove hover effect from table headers */
+  .table-professional thead tr:hover {
+    @apply bg-[hsl(var(--table-header))];
+  }
+
+  .table-professional td {
+    @apply px-4 py-3 text-sm text-foreground border-b border-[hsl(var(--table-border))];
+  }
+
+  .table-professional tbody tr:nth-child(even) {
+    @apply bg-[hsl(var(--table-row-even))];
+  }
+
+  .table-professional tbody tr:nth-child(odd) {
+    @apply bg-[hsl(var(--table-row-odd))];
+  }
+
+  .table-professional tbody tr {
+    @apply transition-colors;
+  }
+
+  .table-professional tbody tr:hover {
+    @apply bg-[hsl(var(--table-row-hover))];
+  }
+
+  /* Numeric / monetary alignment helpers */
+  .table-professional td.num,
+  .table-professional th.num {
+    @apply text-right tabular-nums;
+  }
+
+  .table-professional td.center,
+  .table-professional th.center {
+    @apply text-center;
+  }
+
+  /* Financial value styling */
+  .value-positive {
+    @apply text-[hsl(var(--success))] font-semibold tabular-nums;
+  }
+
+  .value-negative {
+    @apply text-[hsl(var(--danger))] font-semibold tabular-nums;
+  }
+
+  .value-neutral {
+    @apply text-[hsl(var(--neutral))] font-medium tabular-nums;
+  }
+
+  .value-cpm {
+    @apply font-semibold tabular-nums text-foreground;
+  }
+
+  /* Discrete inline link (for clickable cells like Date / Revenue) */
+  .cell-link {
+    @apply text-primary hover:underline underline-offset-2 cursor-pointer;
+  }
+
+  .saida-row {
+    color: hsl(var(--danger));
+  }
+  .saida-row:hover {
+    background-color: hsl(var(--table-row-hover)) !important;
+  }
+}
